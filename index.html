@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitAI — Telegram-бот с Gemini AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Фон для Светлой / Тёмной тем (плавные голубые ауры) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Космическая сцена (активна в теме «Космос»: звёзды, движущееся Солнце и Земля, фиолетовые туманности) -->
+  <div class="space-scene" aria-hidden="true">
+    <div class="space-nebula nebula-1"></div>
+    <div class="space-nebula nebula-2"></div>
+    <div class="stars-layer stars-sm"></div>
+    <div class="stars-layer stars-md"></div>
+    <div class="stars-layer stars-lg"></div>
+    <div class="shooting-star shooting-1"></div>
+    <div class="shooting-star shooting-2"></div>
+
+    <!-- Двигающееся Солнце -->
+    <div class="sun-orbit-track">
+      <div class="sun-body">
+        <div class="sun-corona"></div>
+        <div class="sun-rays"></div>
+        <div class="sun-core"></div>
+      </div>
+    </div>
+
+    <!-- Двигающаяся Земля (+ маленькая Луна) -->
+    <div class="earth-orbit-track">
+      <div class="earth-system">
+        <div class="earth-atmosphere"></div>
+        <div class="earth-planet">
+          <div class="earth-continents"></div>
+          <div class="earth-clouds"></div>
+          <div class="earth-shade"></div>
+        </div>
+        <div class="moon-orbit">
+          <div class="moon-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Верхняя шапка -->
+  <header class="site-header fly-enter" style="--delay: 0ms">
+    <div class="header-inner">
+      <a href="#hero" class="brand" aria-label="На главную">
+        <span class="brand-badge">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="2.2" opacity="0.35"/>
+            <path d="M8.5 14.5L19.5 9.2L16.2 19.6L13.1 15.8L8.5 14.5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name" id="brandName">OrbitAI</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#hero" class="nav-link active" data-nav="hero">Главная</a>
+        <a href="#features" class="nav-link" data-nav="features">Как работает</a>
+        <a href="#register-section" class="nav-link" data-nav="register">Регистрация</a>
+      </nav>
+
+      <!-- Переключатель 3 тем -->
+      <div class="theme-switcher" role="radiogroup" aria-label="Выбор темы оформления">
+        <div class="theme-pill-slider" id="themeSlider"></div>
+        <button type="button" class="theme-btn" data-theme-pick="light" role="radio" aria-checked="false" title="Светлая тема">
+          <span class="theme-ico">☀️</span>
+          <span class="theme-label">Светлая</span>
+        </button>
+        <button type="button" class="theme-btn active" data-theme-pick="dark" role="radio" aria-checked="true" title="Тёмная тема">
+          <span class="theme-ico">🌙</span>
+          <span class="theme-label">Тёмная</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme-pick="space" role="radio" aria-checked="false" title="Космическая тема">
+          <span class="theme-ico">🪐</span>
+          <span class="theme-label">Космос</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- СЕКЦИЯ 1: ГЛАВНОЕ МЕНЮ (HERO) -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker fly-enter" style="--delay: 80ms">
+            <span class="pulse-dot"></span>
+            <span>Gemini AI в Telegram • Вход по одноразовому токену</span>
+          </div>
+
+          <h1 class="hero-title fly-enter" style="--delay: 160ms">
+            Умный <span class="accent-gradient">Gemini AI</span><br />
+            прямо в твоём Telegram
+          </h1>
+
+          <p class="hero-subtitle fly-enter" style="--delay: 240ms">
+            Зарегистрируйся за 10 секунд, получи уникальный одноразовый код из 2 букв и 2 цифр,
+            отправь его боту — и общайся с Gemini AI без лишних шагов.
+          </p>
+
+          <div class="hero-steps fly-enter" style="--delay: 320ms">
+            <div class="mini-step">
+              <span class="mini-step-num">1</span>
+              <span>Почта и пароль</span>
+            </div>
+            <div class="mini-step">
+              <span class="mini-step-num">2</span>
+              <span>Токен вида AB42</span>
+            </div>
+            <div class="mini-step">
+              <span class="mini-step-num">3</span>
+              <span>Ответы Gemini AI</span>
+            </div>
+          </div>
+
+          <div class="scroll-hint fly-enter" style="--delay: 420ms">
+            <a href="#register-section" class="scroll-hint-link" id="heroScrollLink">
+              <span class="scroll-mouse">
+                <span class="scroll-wheel"></span>
+              </span>
+              <span>Прокрути вниз к регистрации</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Живое превью Telegram-бота с ChatGPT -->
+        <div class="hero-preview fly-enter" style="--delay: 280ms">
+          <div class="chat-card glass-card">
+            <div class="chat-card-header">
+              <div class="chat-avatar">
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="4" y="6" width="24" height="20" rx="8" fill="currentColor" opacity="0.18"/>
+                  <circle cx="12" cy="16" r="2.3" fill="currentColor"/>
+                  <circle cx="20" cy="16" r="2.3" fill="currentColor"/>
+                  <path d="M12.5 21C14 22.3 18 22.3 19.5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="chat-meta">
+                <div class="chat-title">Gemini AI Telegram Bot</div>
+                <div class="chat-status"><span class="online-dot"></span> готов к ответам</div>
+              </div>
+              <span class="chat-chip">AI</span>
+            </div>
+
+            <div class="chat-messages">
+              <div class="msg msg-bot msg-anim" style="--msg-delay: 480ms">
+                Привет! Введи свой одноразовый токен с сайта, чтобы открыть доступ к Gemini AI.
+              </div>
+              <div class="msg msg-user msg-anim" style="--msg-delay: 820ms">
+                <span class="msg-token-badge">KM47</span>
+              </div>
+              <div class="msg msg-bot msg-success msg-anim" style="--msg-delay: 1180ms">
+                Токен подтверждён! Доступ открыт — задавай любой вопрос.
+              </div>
+              <div class="msg msg-user msg-anim" style="--msg-delay: 1560ms">
+                Придумай идею для пет-проекта на выходные
+              </div>
+              <div class="msg msg-bot msg-anim" style="--msg-delay: 1940ms">
+                Отличная идея: трекер привычек прямо в Telegram с ежедневными мини-итогами и умными советами!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ 2: КАК ЭТО РАБОТАЕТ -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="section-heading reveal-fly">
+          <span class="section-badge">Просто и безопасно</span>
+          <h2>Три плавных шага до общения с ИИ</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card glass-card reveal-fly" style="--reveal-delay: 60ms">
+            <div class="feature-icon">✉️</div>
+            <h3>Только почта и пароль</h3>
+            <p>Никаких лишних анкет и логинов — регистрация занимает пару секунд.</p>
+          </article>
+
+          <article class="feature-card glass-card reveal-fly" style="--reveal-delay: 160ms">
+            <div class="feature-icon">🔐</div>
+            <h3>Одноразовый токен</h3>
+            <p>Сайт мгновенно создаёт короткий случайный код из 2 букв и 2 цифр специально для тебя.</p>
+          </article>
+
+          <article class="feature-card glass-card reveal-fly" style="--reveal-delay: 260ms">
+            <div class="feature-icon">✨</div>
+            <h3>Gemini AI в Telegram</h3>
+            <p>Переходишь по ссылке в бота, вводишь код один раз — и бот начинает отвечать с помощью Gemini AI.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ 3: РЕГИСТРАЦИЯ (СЮДА ПРОКРУЧИВАЕТ ПОЛЬЗОВАТЕЛЬ!) -->
+    <section id="register-section" class="register-section">
+      <div class="container">
+        <div class="auth-stage reveal-fly" id="authStage">
+
+          <!-- ЭКРАН A: Кнопка «Регистрация» (видна сразу после прокрутки вниз) -->
+          <div class="stage-panel glass-card is-active" id="panelCta" data-panel="cta">
+            <div class="cta-glow-ring" aria-hidden="true"></div>
+            <span class="section-badge">Начать прямо сейчас</span>
+            <h2 class="stage-title">Получи доступ к Gemini-боту</h2>
+            <p class="stage-desc">
+              Нажми кнопку ниже, чтобы зарегистрироваться, получить свой одноразовый токен
+              и ссылку на Telegram-бот.
+            </p>
+            <div class="cta-actions">
+              <button type="button" class="btn btn-primary btn-xl" id="openRegisterBtn">
+                <span class="btn-shine" aria-hidden="true"></span>
+                <span>Регистрация</span>
+                <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10H15.5M15.5 10L10.8 5.3M15.5 10L10.8 14.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-ghost" id="openLoginFromCtaBtn">
+                Уже есть аккаунт? Войти
+              </button>
+            </div>
+          </div>
+
+          <!-- ЭКРАН B: Форма регистрации (ТОЛЬКО почта и пароль, БЕЗ логина) -->
+          <div class="stage-panel glass-card" id="panelRegister" data-panel="register" hidden>
+            <div class="panel-top-row">
+              <button type="button" class="icon-back-btn" id="backFromRegisterBtn" aria-label="Назад">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M15.5 10H4.5M4.5 10L9.2 5.3M4.5 10L9.2 14.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <span class="section-badge">Шаг 1 из 2</span>
+            </div>
+
+            <h2 class="stage-title">Регистрация</h2>
+            <p class="stage-desc">Укажи электронную почту и пароль — сразу выдадим токен и ссылку на бота.</p>
+
+            <form id="registerForm" class="auth-form" novalidate>
+              <div class="field-group">
+                <label for="regEmail" class="field-label">Электронная почта</label>
+                <div class="input-wrap">
+                  <input
+                    id="regEmail"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="name@example.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="regPassword" class="field-label">Пароль</label>
+                <div class="input-wrap has-toggle">
+                  <input
+                    id="regPassword"
+                    name="password"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Минимум 6 символов"
+                    minlength="6"
+                    required
+                  />
+                  <button type="button" class="pw-toggle" data-toggle-pw="regPassword" aria-label="Показать пароль">👁️</button>
+                </div>
+              </div>
+
+              <div class="form-alert" id="registerAlert" role="alert" hidden></div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="registerSubmitBtn">
+                <span class="btn-shine" aria-hidden="true"></span>
+                <span>Зарегистрироваться</span>
+              </button>
+            </form>
+
+            <div class="panel-footer">
+              <span>Уже регистрировались?</span>
+              <button type="button" class="text-link-btn" id="switchToLoginBtn">Войти</button>
+            </div>
+          </div>
+
+          <!-- ЭКРАН C: Форма входа (ТОЛЬКО почта и пароль) -->
+          <div class="stage-panel glass-card" id="panelLogin" data-panel="login" hidden>
+            <div class="panel-top-row">
+              <button type="button" class="icon-back-btn" id="backFromLoginBtn" aria-label="Назад">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M15.5 10H4.5M4.5 10L9.2 5.3M4.5 10L9.2 14.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <span class="section-badge">Личный доступ</span>
+            </div>
+
+            <h2 class="stage-title">Вход в аккаунт</h2>
+            <p class="stage-desc">Войди по своей электронной почте, чтобы снова увидеть токен и ссылку на бота.</p>
+
+            <form id="loginForm" class="auth-form" novalidate>
+              <div class="field-group">
+                <label for="loginEmail" class="field-label">Электронная почта</label>
+                <div class="input-wrap">
+                  <input
+                    id="loginEmail"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="name@example.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="loginPassword" class="field-label">Пароль</label>
+                <div class="input-wrap has-toggle">
+                  <input
+                    id="loginPassword"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Введите пароль"
+                    required
+                  />
+                  <button type="button" class="pw-toggle" data-toggle-pw="loginPassword" aria-label="Показать пароль">👁️</button>
+                </div>
+              </div>
+
+              <div class="form-alert" id="loginAlert" role="alert" hidden></div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">
+                <span class="btn-shine" aria-hidden="true"></span>
+                <span>Войти</span>
+              </button>
+            </form>
+
+            <div class="panel-footer">
+              <span>Ещё нет аккаунта?</span>
+              <button type="button" class="text-link-btn" id="switchToRegisterBtn">Регистрация</button>
+            </div>
+          </div>
+
+          <!-- ЭКРАН D: Выдача одноразового токена + ссылка на Telegram-бот -->
+          <div class="stage-panel glass-card" id="panelToken" data-panel="token" hidden>
+            <div class="token-header-row">
+              <span class="success-pill">
+                <span class="success-dot"></span>
+                Регистрация готова
+              </span>
+              <button type="button" class="btn btn-small-ghost" id="logoutBtn">Выйти</button>
+            </div>
+
+            <h2 class="stage-title">Твой одноразовый токен</h2>
+            <p class="stage-desc">
+              Аккаунт <strong id="userEmailDisplay">user@example.com</strong> создан.
+              Скопируй код ниже и отправь его в Telegram-бот.
+            </p>
+
+            <!-- 4 анимированные ячейки: 2 буквы + 2 цифры -->
+            <div class="token-showcase" aria-label="Одноразовый токен">
+              <div class="token-tiles" id="tokenTiles">
+                <span class="token-tile" style="--tile-i: 0">A</span>
+                <span class="token-tile" style="--tile-i: 1">B</span>
+                <span class="token-tile" style="--tile-i: 2">4</span>
+                <span class="token-tile" style="--tile-i: 3">2</span>
+              </div>
+              <button type="button" class="btn btn-secondary" id="copyTokenBtn">
+                <span id="copyTokenLabel">Скопировать токен</span>
+              </button>
+            </div>
+
+            <!-- Ссылка на Telegram-бота -->
+            <div class="bot-link-box">
+              <div class="bot-link-meta">
+                <span class="bot-link-caption">Ссылка на Telegram-бот с Gemini AI</span>
+                <a href="https://t.me/OrbitNovaAIbot" target="_blank" rel="noopener noreferrer" class="bot-url-text" id="botUrlText">
+                  https://t.me/OrbitNovaAIbot
+                </a>
+              </div>
+              <a href="https://t.me/OrbitNovaAIbot" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" id="openBotBtn">
+                <span class="btn-shine" aria-hidden="true"></span>
+                <svg class="tg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21.2 4.3L3.5 11.1C2.3 11.6 2.3 12.3 3.3 12.6L7.8 14L18.3 7.4C18.8 7.1 19.3 7.3 18.9 7.6L10.4 15.3L10.1 19.6C10.6 19.6 10.8 19.4 11.1 19.1L13.3 17L17.9 20.4C18.7 20.9 19.3 20.6 19.5 19.6L22.5 5.6C22.8 4.4 22.1 3.9 21.2 4.3Z" fill="currentColor"/>
+                </svg>
+                <span>Перейти в Telegram-бот</span>
+              </a>
+            </div>
+
+            <!-- Статус проверки в боте -->
+            <div class="activation-status" id="activationStatus">
+              <span class="status-spinner" aria-hidden="true"></span>
+              <span id="activationStatusText">Ожидаем ввод токена в Telegram-боте…</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="footerYear">2026</span> OrbitAI • Telegram Gemini Access</span>
+      <span class="footer-note" id="storageModeBadge">Локальный режим</span>
+    </div>
+  </footer>
+
+  <!-- ИНТЕРАКТИВНЫЙ ПОМОЩНИК РОБОТ (БЕЗ ГОЛОСА — С ОБЛАКОМ ТЕКСТА) -->
+  <aside class="robot-assistant" id="robotAssistant" aria-live="polite" aria-label="Помощник робот">
+    <!-- Облако с текстом рядом с роботом -->
+    <div class="robot-bubble is-hidden" id="robotBubble" role="status">
+      <button type="button" class="bubble-close" id="bubbleCloseBtn" aria-label="Скрыть подсказку">×</button>
+      <div class="bubble-tag">Робот-помощник</div>
+      <p class="bubble-text" id="robotBubbleText"></p>
+    </div>
+
+    <!-- Кнопка-персонаж робота -->
+    <button type="button" class="robot-character" id="robotBtn" aria-label="Помощник робот — нажмите для подсказки" data-mood="idle">
+      <span class="robot-aura" aria-hidden="true"></span>
+      <svg class="robot-svg" viewBox="0 0 110 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Антенна -->
+        <g class="robot-antenna">
+          <path d="M55 24V12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <circle class="robot-antenna-orb" cx="55" cy="9" r="5.5" fill="var(--accent)"/>
+        </g>
+
+        <!-- Ушки / датчики -->
+        <rect x="13" y="42" width="9" height="18" rx="4.5" fill="var(--accent)" opacity="0.85"/>
+        <rect x="88" y="42" width="9" height="18" rx="4.5" fill="var(--accent)" opacity="0.85"/>
+
+        <!-- Голова -->
+        <rect x="20" y="24" width="70" height="50" rx="22" class="robot-shell"/>
+        <rect x="20" y="24" width="70" height="50" rx="22" stroke="var(--accent)" stroke-width="2.5" opacity="0.7"/>
+
+        <!-- Экран-лицо -->
+        <rect x="29" y="34" width="52" height="30" rx="14" class="robot-screen"/>
+
+        <!-- Глазки (обычные / смотрят вниз / счастливые) -->
+        <g class="robot-eyes-normal">
+          <ellipse class="robot-eye" cx="44" cy="48" rx="4.6" ry="5.6" fill="var(--accent-bright)"/>
+          <ellipse class="robot-eye" cx="66" cy="48" rx="4.6" ry="5.6" fill="var(--accent-bright)"/>
+          <circle cx="45.6" cy="46" r="1.6" fill="#ffffff"/>
+          <circle cx="67.6" cy="46" r="1.6" fill="#ffffff"/>
+        </g>
+        <g class="robot-eyes-happy">
+          <path d="M38.5 50C40.5 44.5 47.5 44.5 49.5 50" stroke="var(--accent-bright)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M60.5 50C62.5 44.5 69.5 44.5 71.5 50" stroke="var(--accent-bright)" stroke-width="3.2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Улыбка -->
+        <path class="robot-mouth" d="M48 56.5C51.5 59.5 58.5 59.5 62 56.5" stroke="var(--accent-bright)" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Корпус -->
+        <rect x="33" y="77" width="44" height="26" rx="13" class="robot-shell"/>
+        <rect x="33" y="77" width="44" height="26" rx="13" stroke="var(--accent)" stroke-width="2.2" opacity="0.65"/>
+        <!-- Индикатор на груди -->
+        <rect x="46" y="86" width="18" height="8" rx="4" fill="var(--accent)" opacity="0.9"/>
+
+        <!-- Ручки -->
+        <rect class="robot-hand-left" x="17" y="79" width="11" height="19" rx="5.5" fill="var(--accent)" opacity="0.88"/>
+        <rect class="robot-hand-right" x="82" y="79" width="11" height="19" rx="5.5" fill="var(--accent)" opacity="0.88"/>
+
+        <!-- Парящая тень -->
+        <ellipse class="robot-shadow" cx="55" cy="111" rx="22" ry="4" fill="var(--accent)" opacity="0.24"/>
+      </svg>
+    </button>
+  </aside>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
